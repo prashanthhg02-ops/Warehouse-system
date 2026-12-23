@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse | Inventory</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">WH<span>.</span></a>
+    <p class="eyebrow">WAREHOUSE</p>
+    <a class="nav-link active" href="#overview">Overview</a>
+    <a class="nav-link" href="#inventory">Inventory</a>
+    <a class="nav-link" href="#activity">Stock activity</a>
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      <span>Local database connected</span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">INVENTORY MANAGEMENT</p>
+        <h1>Warehouse overview</h1>
+      </div>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section id="overview" class="stats" aria-label="Inventory summary">
+      <article class="stat-card">
+        <span class="stat-label">Total products</span>
+        <strong id="product-count">0</strong>
+        <span class="stat-note">Unique items tracked</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Units in stock</span>
+        <strong id="units-count">0</strong>
+        <span class="stat-note">Across all locations</span>
+      </article>
+      <article class="stat-card alert-card">
+        <span class="stat-label">Low stock</span>
+        <strong id="low-stock-count">0</strong>
+        <span class="stat-note">At or below reorder level</span>
+      </article>
+    </section>
+
+    <section class="workspace-grid">
+      <article class="panel" id="inventory">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">CATALOG</p>
+            <h2>Inventory</h2>
+          </div>
+          <input id="search" class="search" type="search" placeholder="Search SKU or product" aria-label="Search inventory">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>SKU</th><th>Location</th><th>In stock</th><th>Reorder at</th><th></th></tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+          </table>
+          <p id="empty-products" class="empty-state">No products yet. Add your first product using the form.</p>
+        </div>
+      </article>
+
+      <aside class="right-column">
+        <article class="panel">
+          <p class="eyebrow">GET STARTED</p>
+          <h2 id="product-form-title">Add a product</h2>
+          <form id="product-form">
+            <input id="product-id" type="hidden">
+            <label>Product name<input id="product-name" required maxlength="120" placeholder="e.g. Packing tape"></label>
+            <label>SKU<input id="product-sku" required maxlength="60" placeholder="e.g. PKG-001"></label>
+            <label>Category<input id="product-category" maxlength="120" placeholder="e.g. Packaging"></label>
+            <label>Storage location<select id="product-location" required></select></label>
+            <label>Low-stock threshold<input id="product-min" type="number" min="0" step="1" value="0" required></label>
+            <div class="form-actions">
+              <button id="product-submit" class="button primary" type="submit">Add product</button>
+              <button id="product-cancel" class="button secondary hidden" type="button">Cancel</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <p class="eyebrow">STOCK CONTROL</p>
+          <h2>Record stock movement</h2>
+          <form id="movement-form">
+            <label>Product<select id="movement-product" required></select></label>
+            <div class="form-row">
+              <label>Action<select id="movement-kind"><option value="receive">Receive</option><option value="dispatch">Dispatch</option></select></label>
+              <label>Quantity<input id="movement-quantity" type="number" min="1" step="1" required></label>
+            </div>
+            <label>Note <span class="optional">(optional)</span><input id="movement-note" maxlength="250" placeholder="Reference or reason"></label>
+            <button class="button primary full-width" type="submit">Save movement</button>
+          </form>
+        </article>
+
+        <article class="panel location-panel">
+          <div>
+            <p class="eyebrow">STORAGE</p>
+            <h2>Locations</h2>
+          </div>
+          <ul id="locations-list" class="location-list"></ul>
+          <form id="location-form" class="inline-form">
+            <input id="location-name" required maxlength="120" placeholder="New location name" aria-label="New location name">
+            <button class="button secondary" type="submit">Add</button>
+          </form>
+        </article>
+      </aside>
+    </section>
+
+    <section id="activity" class="panel activity-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">LATEST UPDATES</p><h2>Stock activity</h2></div>
+        <span class="muted">Last 100 movements</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>SKU</th><th>Type</th><th>Quantity</th><th>Note</th><th>Date</th></tr></thead>
+          <tbody id="movements-body"></tbody>
+        </table>
+        <p id="empty-movements" class="empty-state">Stock movements will appear here.</p>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
